@@ -262,21 +262,20 @@
 
   .entry-dot {
     flex-shrink: 0;
-    width: 12px;
-    height: 12px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--gold);
-    border: 2px solid var(--cream);
-    box-shadow: 0 0 0 1.5px var(--gold);
-    margin-top: 3px;
+    /* centre the bullet on the first line of text (0.95rem at 1.75 line-height) */
+    margin-top: calc((0.95rem * 1.75 - 8px) / 2);
   }
 
-  .dot-gold  { background: var(--gold);      box-shadow: 0 0 0 1.5px var(--gold); }
-  .dot-green { background: #6aaa7a;          box-shadow: 0 0 0 1.5px #6aaa7a; }
-  .dot-brown { background: var(--gold-dark); box-shadow: 0 0 0 1.5px var(--gold-dark); }
-  .dot-blue  { background: #7a8aaa;          box-shadow: 0 0 0 1.5px #7a8aaa; }
-  .dot-rust  { background: #b07050;          box-shadow: 0 0 0 1.5px #b07050; }
-  .dot-sage  { background: #8aaa8a;          box-shadow: 0 0 0 1.5px #8aaa8a; }
+  .dot-gold  { background: var(--gold); }
+  .dot-green { background: #6aaa7a; }
+  .dot-brown { background: var(--gold-dark); }
+  .dot-blue  { background: #7a8aaa; }
+  .dot-rust  { background: #b07050; }
+  .dot-sage  { background: #8aaa8a; }
 
   .entry-text { flex: 1; }
 
@@ -301,6 +300,7 @@
     line-height: 1.85;
     margin-bottom: 40px;
   }
+  .timeline-intro:has(+ .timeline-intro) { margin-bottom: 1.2em; }
 
   .timeline { position: relative; }
 
@@ -823,9 +823,9 @@
               <img src="portrait-photo.jpg" alt="Cameron Kelly">
             </div>
             <div class="bio-text">
-              <p class="fade-in">I'm an operations leader with over 15 years of experience in regulated beverage manufacturing, spanning brewing, distillation, whiskey blending, and packaging. My career has been built on the intersection of hands-on problem solving and systems thinking. I've helped build facilities from the ground up, developed new products from scratch touching everything from recipe and brand development to packaging, distribution, and consumer events, and designed practical tools for forecasting, compliance, and cross-functional execution.</p>
-              <p class="fade-in">Along the way, leadership kept finding me. I've run brewing and packaging crews, stepped into a Director of Sales role managing a dispersed team and multi-state distributor relationships, and regularly found myself as the person others looked to when something needed to get figured out, even when that wasn't in the job description.</p>
-              <p class="fade-in">I'm currently pursuing a B.A.S. in Leadership and Management at Chemeketa, not to learn what leadership looks like in theory, but to sharpen the language and frameworks around what I've already been doing, and to close the gaps I know are there.</p>
+              <p class="fade-in">I'm an operations leader with over 15 years of experience in regulated beverage manufacturing, spanning brewing, distillation, whiskey blending, and packaging. My career has been built on solving problems hands-on and then building the systems around them. I've helped build facilities from the ground up. I've developed new products from scratch, from the recipe and the brand through packaging, distribution, and consumer events. And I've designed practical tools for forecasting, compliance, and working across teams.</p>
+              <p class="fade-in">Along the way, leadership kept finding me. I've run brewing and packaging crews, stepped into a Director of Sales role managing a dispersed team and multi-state distributor relationships, and regularly found myself as the person others looked to when something needed to be figured out, even when that wasn't in the job description.</p>
+              <p class="fade-in">I'm currently pursuing a B.A.S. in Leadership and Management at Chemeketa Community College, not to learn what leadership looks like in theory, but to sharpen the language and frameworks around what I've already been doing, and to close the gaps I know are there.</p>
               <p class="closing fade-in">This portfolio is a record of that process.</p>
             </div>
           </div>
@@ -860,10 +860,11 @@
             <u>Gallup Clifton Strengthsfinder</u> &nbsp;↗
           </a>
           -->
+          <p class="fade-in" style="font-style: italic; opacity: 0.75; margin: 0 0 1.2em;">These five strengths come from the CliftonStrengths assessment we took in the program.</p>
           <div class="entry fade-in"><div class="entry-dot dot-brown"></div><div class="entry-text"><span class="entry-name">Analytical</span><span class="entry-sep">&mdash;</span><p>I gather information into a structured system, work to deeply understand how things work together, and summarize what I find into something useful for others. I've built much of my career in brewing and distilling on this strength.</p></div></div>
-          <div class="entry fade-in"><div class="entry-dot dot-blue"></div><div class="entry-text"><span class="entry-name">Empathy</span><span class="entry-sep">&mdash;</span><p>I pay attention to how someone's emotional state affects others and a group's performance, not just how it affects the individual. I tend to notice when something is off before it gets said out loud, and I try to do something about it early enough to matter.</p></div></div>
+          <div class="entry fade-in"><div class="entry-dot dot-blue"></div><div class="entry-text"><span class="entry-name">Empathy</span><span class="entry-sep">&mdash;</span><p>I pay attention to how someone's emotional state affects others and a group's performance, not just how it affects the individual. In a meeting, a class or a dinner party, I keep tabs on how each person is interacting with the room. I try to bring in the people who are feeling on the outside of the group, leave them alone when that's what they want, and go back to the question that didn't get the full answer someone was looking for.</p></div></div>
           <div class="entry fade-in"><div class="entry-dot dot-gold"></div><div class="entry-text"><span class="entry-name">Positivity</span><span class="entry-sep">&mdash;</span><p>Enthusiasm is contagious, and I've learned to use that deliberately. Being able to lead a narrative with genuine optimism is a powerful tool, and when it's authentic it can help build successful teams through almost anything.</p></div></div>
-          <div class="entry fade-in"><div class="entry-dot dot-rust"></div><div class="entry-text"><span class="entry-name">Intellection</span><span class="entry-sep">&mdash;</span><p>I've worked to develop expertise by being very methodical about how I learn things. The pitfall is getting mired in research instead of moving into actual skill development, so I try to use that depth to raise the collective knowledge base of the team rather than keeping it to myself.</p></div></div>
+          <div class="entry fade-in"><div class="entry-dot dot-rust"></div><div class="entry-text"><span class="entry-name">Intellection</span><span class="entry-sep">&mdash;</span><p>I've worked to develop expertise by being very methodical about how I learn things. The pitfall is getting mired in research instead of moving into actual skill development, so I try to use that depth to raise the collective knowledge base of a team rather than keeping it to myself.</p></div></div>
           <div class="entry fade-in"><div class="entry-dot dot-sage"></div><div class="entry-text"><span class="entry-name">Restorative</span><span class="entry-sep">&mdash;</span><p>This has been a constant guiding force in my life. Bringing creative solutions to help solve a problem is one of the skills that has helped me the most in my career, and I have a track record of recovering projects that others had written off. I'm working on applying that same diagnostic energy upstream, to the processes and communication breakdowns that allow failure to happen in the first place.</p></div></div>
         </div>
       </div>
@@ -878,6 +879,7 @@
       <div class="collapsible-body">
         <div class="collapsible-inner">
           <p class="timeline-intro fade-in">My expertise is currently rooted in alcohol manufacturing, but my real skill set is in managing complex manufacturing environments, navigating regulatory hurdles, and building data-driven systems. In the next 3&ndash;5 years, I want to solidify my ability to manage large, diverse teams as a VP of Operations or General Manager, moving beyond production oversight to focus on the human systems of a business.</p>
+          <p class="timeline-intro fade-in">Thinking like a leader means shifting outward, from doing everything myself to guiding others. That is why I've been developing tools for every future employee of my company, so that the people who come in will have systems in place for each job function, which will help them get up to speed quickly through their onboarding and training.</p>
 
           <div class="timeline">
             <div class="milestone current fade-in">
@@ -886,17 +888,17 @@
               <div class="milestone-content">
                 <span class="milestone-tag tag-now">Now</span>
                 <h3>Complete the B.A.S. in Leadership &amp; Management</h3>
-                <p>Returning to school is a deliberate pivot toward making my skills transferable. Not to learn what leadership looks like in theory, but to sharpen the language and frameworks around what I've already been doing, and to close the gaps I know are there.</p>
+                <p>Returning to school is a deliberate pivot toward making my skills transferable beyond alcohol manufacturing.</p>
               </div>
             </div>
 
             <div class="milestone fade-in">
-              <div class="year-label"><span>2025&ndash;2026</span></div>
+              <div class="year-label"><span>2027&ndash;2028</span></div>
               <div class="dot-wrapper"><div class="dot"></div></div>
               <div class="milestone-content">
                 <span class="milestone-tag tag-near">Near Term</span>
                 <h3>Transition from Solo Operator to People Manager</h3>
-                <p>My company is scaling and plans to hire 2&ndash;3 direct reports in my department. The goal is to successfully move from managing day-to-day operations alone to managing and developing people, which means moving beyond production oversight to focus on the human systems of a business.</p>
+                <p>My company is scaling and plans to hire 2&ndash;3 direct reports in my department. The goal is to successfully move from managing day-to-day operations alone to managing and developing people.</p>
               </div>
             </div>
 

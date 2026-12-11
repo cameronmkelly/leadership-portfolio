@@ -89,10 +89,11 @@
 
   /* ── ARTIFACT CARD ── */
   .artifact-card {
+    background: #fff;
     margin-top: 28px;
     border: 1px solid var(--border);
     border-radius: 2px;
-    overflow: hidden;
+    overflow: clip;
   }
 
   .artifact-card-body {
@@ -117,10 +118,147 @@
     line-height: 1.3;
   }
 
+  .artifact-skill {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    background: var(--cream);
+    border-left: 3px solid var(--brown);
+  }
+  .artifact-skill span {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+  }
+  .artifact-skill p { margin: 0; font-size: 0.92rem; color: #444; }
+  .artifact-skill strong { font-weight: 600; color: var(--brown); }
+
+  .page-lede {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.85;
+  }
+  .artifact-card-body p + p { margin-top: 14px; }
+  .card-takeaway {
+    margin-top: 16px;
+    padding: 2px 0 2px 14px;
+    border-left: 3px solid var(--gold);
+    font-style: italic;
+  }
+  .closing-note {
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+  .closing-note h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--brown);
+    margin-bottom: 14px;
+  }
+  .closing-note p + p { margin-top: 1em; }
+  .closing-note p {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.85;
+  }
+  .closing-note a, .artifact-card-body a { color: var(--gold-dark); text-decoration: underline; }
+
   .artifact-card-body p {
     font-size: 0.92rem;
     color: #444;
     line-height: 1.8;
+  }
+
+  .flowchart-wrap { padding: 24px; overflow-x: auto; }
+  .flowchart { display: block; width: 100%; max-width: 720px; min-width: 520px; height: auto; margin: 0 auto; }
+
+  .page-lede + .page-lede { margin-top: 1.2em; }
+
+  .card-visual { border-top: 1px solid var(--border); }
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 24px;
+    background: var(--brown);
+  }
+  .demo-bar-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .demo-bar .artifact-link {
+    color: var(--gold);
+    padding: 6px 12px;
+    border: 1px solid rgba(201,169,110,0.6);
+    border-radius: 2px;
+  }
+  .demo-bar .artifact-link:hover { color: #fff; border-color: #fff; }
+  .card-visual iframe {
+    display: block;
+    width: 100%;
+    height: 600px;
+    border: 0;
+    background: #fff;
+  }
+
+  .chart-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 24px;
+    background: #fbfaf8;
+    position: sticky;
+    top: var(--nav-h, 49px);
+    z-index: 5;
+    border-bottom: 1px solid var(--border);
+  }
+  .chart-tab {
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--gold-dark);
+    cursor: pointer;
+  }
+  .chart-tab:hover { border-color: var(--gold); }
+  .chart-tab.active { background: var(--brown); border-color: var(--brown); color: #fff; }
+  .flowchart[hidden] { display: none; }
+  .flowchart text { font-family: 'DM Sans', sans-serif; text-anchor: middle; }
+  .flowchart .t1 { font-size: 13px; font-weight: 500; }
+  .flowchart .t2 { font-size: 11px; font-weight: 400; }
+  .flowchart .lb { font-size: 10.5px; fill: #666; }
+
+  .wide-shot { padding: 20px 24px; background: #faf4ed; }
+  .wide-shot img { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; }
+  .wide-shot img[hidden] { display: none; }
+  .phone-shots {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 28px 24px;
+    background: var(--cream);
+  }
+  .phone-shots img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(74,55,40,0.12);
   }
 
   .artifact-card-footer {
@@ -443,14 +581,580 @@
   <div class="container">
     <div class="page-label">Program Outcome &nbsp;01</div>
     <h1 class="page-title">Think Like a Leader</h1>
-    <p class="page-description">Key shifts in how I think about leadership: frameworks, mental models, and perspectives gained through coursework and reflection.</p>
+    <p class="page-description">Mr. Rogers shared the idea that anything mentionable can be more manageable, and I&rsquo;ve adapted that into my own philosophy that anything measurable can be more manageable.</p>
   </div>
 </div>
 
 <div class="page-content">
   <div class="container">
-    <div class="placeholder-note">
-      <p>This section will be updated throughout the program with key learning moments, reflections, and artifacts that capture growth in leadership thinking.</p>
+    <p class="page-lede">In my working life, I find that building tools to analyze a problem or a process helps me improve my understanding, improve my communication to others, and create structure for other people to use, whether that is a map everyone can look at or a tool we can work in together. Most of that working life has been in brewing and distilling, and today I run operations for a small whiskey company in Oregon.</p>
+    <p class="page-lede">Excel was my favorite tool for decades, but in recent years with the help of AI I have been able to expand beyond the tools I know into building custom websites and software for my projects. Instead of creating static prototype pages of what something could look like, I build real working demos, so that people can get in there, play around, and see how the different features and systems would work in real life without having to worry about ruining any data.</p>
+    <p class="page-lede">My Analytical, Intellection and Restorative strengths pull me toward technical fixes, like written materials and systems. The harder part of each project was adaptive: getting people to use the tool, keep using it, and take it over. These are the tools I built during the program, each with the leadership skill it taught me.</p>
+
+    <div class="artifact-card">
+      <div class="artifact-card-body">
+        <div class="artifact-label">Fall 2025 &middot; MLD 301</div>
+        <div class="artifact-title">A flowchart for a licensing problem</div>
+        <div class="artifact-skill"><span>Leadership skill</span><p><strong>Understand the process challenge:</strong> the human reasons work stalls, like resistance or things nobody says out loud.</p></div>
+        <p>At the distillery where I work, we ran into a state liquor law that complicated how we planned to sell our whiskey. For months, legal counsel, state regulators and my team went back and forth, and people were talking past each other. I realized that the group was stuck because a complex, multi-stage production process was only being discussed verbally, so not everyone grasped exactly what we were trying to say. To get everyone on the same page, I created detailed flowcharts that mapped out every step of the production process. I presented three options for where the legally required change could go without altering the flavor profile, running from most to least ideal for production, as shown in the flowcharts below.</p>
+        <p class="card-takeaway">The flowcharts shifted us from having to explain all of the complex details to sharing the same language, looking at the same process, and identifying where we could make the change.</p>
+      </div>
+      <div class="card-visual">
+        <div class="chart-tabs" role="group" aria-label="Flowchart version">
+          <button type="button" class="chart-tab active" data-chart="fc-most" aria-pressed="true">Most ideal</button>
+          <button type="button" class="chart-tab" data-chart="fc-less" aria-pressed="false">Less ideal</button>
+          <button type="button" class="chart-tab" data-chart="fc-least" aria-pressed="false">Least ideal</button>
+        </div>
+        <div class="flowchart-wrap">
+<svg class="flowchart" id="fc-most" viewBox="0 0 920 796" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fc-most-title fc-most-desc">
+<title id="fc-most-title">Production flowchart, most ideal version</title>
+<desc id="fc-most-desc">Whiskey barrels of three ages are each disgorged, refilled into three styles of wine barrel, and blended, and the three blends combine into a final blend. After the final blend, the whiskey is proofed, chilled and filtered once, and only splits at bottling into bottles for the winery and bottles for the distillery. Both paths end in finished inventory, sale through the state liquor board or distributors, and customers.</desc>
+<defs><marker id="fc-most-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b5aa98"/></marker></defs>
+<rect x="345.0" y="16" width="230" height="40" rx="20" fill="#8b6f4e"/>
+<text x="460" y="40.0" fill="#fff" class="t1">Whiskey barrels received</text>
+<path d="M460 56 V76" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 76 H750" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="65.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="170" y="120.0" fill="#fff" class="t1">Whiskey age 1</text>
+<text x="170" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M170 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 160 H240" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="100" cy="204" r="33" fill="#b07050"/>
+<text x="100" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="100" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M100 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="170" cy="204" r="33" fill="#b07050"/>
+<text x="170" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="170" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M170 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M240 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="240" cy="204" r="33" fill="#b07050"/>
+<text x="240" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="240" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M240 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 250 H240" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="65.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="170" y="288.0" fill="#fff" class="t1">Blend of age 1</text>
+<text x="170" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M460 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="355.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="120.0" fill="#fff" class="t1">Whiskey age 2</text>
+<text x="460" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M460 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 160 H530" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="390" cy="204" r="33" fill="#b07050"/>
+<text x="390" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="390" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M390 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M460 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="460" cy="204" r="33" fill="#b07050"/>
+<text x="460" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="460" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M460 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M530 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="530" cy="204" r="33" fill="#b07050"/>
+<text x="530" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="530" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M530 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 250 H530" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M460 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="355.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="288.0" fill="#fff" class="t1">Blend of age 2</text>
+<text x="460" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M750 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="645.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="750" y="120.0" fill="#fff" class="t1">Whiskey age 3</text>
+<text x="750" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M750 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 160 H820" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="680" cy="204" r="33" fill="#b07050"/>
+<text x="680" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="680" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M680 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M750 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="750" cy="204" r="33" fill="#b07050"/>
+<text x="750" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="750" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M750 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M820 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<circle cx="820" cy="204" r="33" fill="#b07050"/>
+<text x="820" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="820" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M820 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 250 H820" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M750 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="645.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="750" y="288.0" fill="#fff" class="t1">Blend of age 3</text>
+<text x="750" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M170 314 V378 H336" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<path d="M750 314 V378 H584" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<path d="M460 314 V354" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="340.0" y="356" width="240" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="376.0" fill="#fff" class="t1">Final blend</text>
+<text x="460" y="390.0" fill="#fff" class="t2">all three ages in one tank</text>
+<rect x="114.4" y="336" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="170" y="349" class="lb">21% of the blend</text>
+<rect x="694.4" y="336" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="750" y="349" class="lb">41% of the blend</text>
+<rect x="404.4" y="324" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="460" y="337" class="lb">38% of the blend</text>
+<path d="M460 402 V418" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="325.0" y="420" width="270" height="42" rx="3" fill="#4a3728"/>
+<text x="460" y="445.0" fill="#fff" class="t1">Proof, chill and filter</text>
+<path d="M460 462 V480" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M250 480 H670" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M250 480 V504" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<path d="M670 480 V504" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="115.0" y="506" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="531.0" fill="#fff" class="t1">Bottle for the winery</text>
+<path d="M250 548 V562" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="115.0" y="564" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="589.0" fill="#fff" class="t1">Winery&#8217;s finished inventory</text>
+<path d="M250 606 V620" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="115.0" y="622" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="647.0" fill="#fff" class="t1">State liquor board</text>
+<path d="M250 664 V678" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="115.0" y="680" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="705.0" fill="#fff" class="t1">Winery&#8217;s own locations</text>
+<rect x="535.0" y="506" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="531.0" fill="#fff" class="t1">Bottle for the distillery</text>
+<path d="M670 548 V562" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="535.0" y="564" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="589.0" fill="#fff" class="t1">Distillery&#8217;s finished inventory</text>
+<path d="M670 606 V613" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M601 613 H739" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M601 613 V620" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="536.0" y="622" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="601" y="647.0" fill="#fff" class="t1">State liquor board</text>
+<path d="M739 613 V620" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="674.0" y="622" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="739" y="647.0" fill="#fff" class="t1">Distributors</text>
+<path d="M601 664 V678" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="536.0" y="680" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="601" y="705.0" fill="#fff" class="t1">In-state accounts</text>
+<path d="M739 664 V678" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<rect x="674.0" y="680" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="739" y="705.0" fill="#fff" class="t1">Other accounts</text>
+<path d="M250 722 V760 H358" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<path d="M601 722 V760 H562" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-most-arrow)"/>
+<path d="M739 722 V760 H601" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<rect x="360.0" y="740" width="200" height="40" rx="20" fill="#8b6f4e"/>
+<text x="460" y="764.0" fill="#fff" class="t1">Customers</text>
+</svg>
+<svg class="flowchart" id="fc-less" viewBox="0 0 920 852" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fc-less-title fc-less-desc" hidden>
+<title id="fc-less-title">Production flowchart, less ideal version</title>
+<desc id="fc-less-desc">Whiskey barrels of three ages are each disgorged, refilled into three styles of wine barrel, and blended, and the three blends combine into a final blend. After the final blend, the whiskey splits into 15 percent for the winery and 85 percent for the distillery, and each share is proofed, chilled, filtered and bottled separately under its own labels. Both paths end in finished inventory, sale through the state liquor board or distributors, and customers.</desc>
+<defs><marker id="fc-less-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b5aa98"/></marker></defs>
+<rect x="345.0" y="16" width="230" height="40" rx="20" fill="#8b6f4e"/>
+<text x="460" y="40.0" fill="#fff" class="t1">Whiskey barrels received</text>
+<path d="M460 56 V76" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 76 H750" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="65.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="170" y="120.0" fill="#fff" class="t1">Whiskey age 1</text>
+<text x="170" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M170 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 160 H240" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="100" cy="204" r="33" fill="#b07050"/>
+<text x="100" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="100" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M100 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="170" cy="204" r="33" fill="#b07050"/>
+<text x="170" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="170" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M170 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M240 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="240" cy="204" r="33" fill="#b07050"/>
+<text x="240" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="240" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M240 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 250 H240" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="65.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="170" y="288.0" fill="#fff" class="t1">Blend of age 1</text>
+<text x="170" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M460 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="355.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="120.0" fill="#fff" class="t1">Whiskey age 2</text>
+<text x="460" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M460 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 160 H530" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="390" cy="204" r="33" fill="#b07050"/>
+<text x="390" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="390" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M390 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M460 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="460" cy="204" r="33" fill="#b07050"/>
+<text x="460" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="460" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M460 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M530 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="530" cy="204" r="33" fill="#b07050"/>
+<text x="530" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="530" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M530 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 250 H530" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M460 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="355.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="288.0" fill="#fff" class="t1">Blend of age 2</text>
+<text x="460" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M750 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="645.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="750" y="120.0" fill="#fff" class="t1">Whiskey age 3</text>
+<text x="750" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M750 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 160 H820" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="680" cy="204" r="33" fill="#b07050"/>
+<text x="680" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="680" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M680 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M750 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="750" cy="204" r="33" fill="#b07050"/>
+<text x="750" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="750" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M750 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M820 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<circle cx="820" cy="204" r="33" fill="#b07050"/>
+<text x="820" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="820" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M820 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 250 H820" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M750 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="645.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="750" y="288.0" fill="#fff" class="t1">Blend of age 3</text>
+<text x="750" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M170 314 V378 H336" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<path d="M750 314 V378 H584" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<path d="M460 314 V354" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="340.0" y="356" width="240" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="376.0" fill="#fff" class="t1">Final blend</text>
+<text x="460" y="390.0" fill="#fff" class="t2">all three ages in one tank</text>
+<rect x="114.4" y="336" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="170" y="349" class="lb">21% of the blend</text>
+<rect x="694.4" y="336" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="750" y="349" class="lb">41% of the blend</text>
+<rect x="404.4" y="324" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="460" y="337" class="lb">38% of the blend</text>
+<path d="M460 402 V420" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M250 420 H670" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M250 420 V444" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<path d="M670 420 V444" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="115.0" y="446" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="471.0" fill="#fff" class="t1">15% for the winery</text>
+<path d="M250 488 V502" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="115.0" y="504" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="529.0" fill="#fff" class="t1">Proof, chill and filter</text>
+<path d="M250 546 V560" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="115.0" y="562" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="587.0" fill="#fff" class="t1">Bottle with the winery&#8217;s labels</text>
+<path d="M250 604 V618" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="115.0" y="620" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="645.0" fill="#fff" class="t1">Winery&#8217;s finished inventory</text>
+<path d="M250 662 V676" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="115.0" y="678" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="703.0" fill="#fff" class="t1">State liquor board</text>
+<path d="M250 720 V734" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="115.0" y="736" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="761.0" fill="#fff" class="t1">Winery&#8217;s own locations</text>
+<rect x="535.0" y="446" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="471.0" fill="#fff" class="t1">85% for the distillery</text>
+<path d="M670 488 V502" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="535.0" y="504" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="529.0" fill="#fff" class="t1">Proof, chill and filter</text>
+<path d="M670 546 V560" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="535.0" y="562" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="587.0" fill="#fff" class="t1">Bottle with the distillery&#8217;s labels</text>
+<path d="M670 604 V618" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="535.0" y="620" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="645.0" fill="#fff" class="t1">Distillery&#8217;s finished inventory</text>
+<path d="M670 662 V669" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M601 669 H739" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M601 669 V676" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="536.0" y="678" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="601" y="703.0" fill="#fff" class="t1">State liquor board</text>
+<path d="M739 669 V676" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="674.0" y="678" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="739" y="703.0" fill="#fff" class="t1">Distributors</text>
+<path d="M601 720 V734" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="536.0" y="736" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="601" y="761.0" fill="#fff" class="t1">In-state accounts</text>
+<path d="M739 720 V734" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<rect x="674.0" y="736" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="739" y="761.0" fill="#fff" class="t1">Other accounts</text>
+<path d="M250 778 V816 H358" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<path d="M601 778 V816 H562" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-less-arrow)"/>
+<path d="M739 778 V816 H601" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<rect x="360.0" y="796" width="200" height="40" rx="20" fill="#8b6f4e"/>
+<text x="460" y="820.0" fill="#fff" class="t1">Customers</text>
+</svg>
+<svg class="flowchart" id="fc-least" viewBox="0 0 920 910" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fc-least-title fc-least-desc" hidden>
+<title id="fc-least-title">Production flowchart, least ideal version</title>
+<desc id="fc-least-desc">Whiskey barrels of three ages are each disgorged, refilled into three styles of wine barrel, and blended, and the three blends combine into a final blend. After the final blend, the whiskey splits into 15 percent for the winery and 85 percent for the distillery. The winery&#8217;s share goes through an added step, final finishing barrels, before each share is proofed, chilled, filtered and bottled separately under its own labels. Both paths end in finished inventory, sale through the state liquor board or distributors, and customers.</desc>
+<defs><marker id="fc-least-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b5aa98"/></marker></defs>
+<rect x="345.0" y="16" width="230" height="40" rx="20" fill="#8b6f4e"/>
+<text x="460" y="40.0" fill="#fff" class="t1">Whiskey barrels received</text>
+<path d="M460 56 V76" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 76 H750" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="65.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="170" y="120.0" fill="#fff" class="t1">Whiskey age 1</text>
+<text x="170" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M170 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 160 H240" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="100" cy="204" r="33" fill="#b07050"/>
+<text x="100" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="100" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M100 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="170" cy="204" r="33" fill="#b07050"/>
+<text x="170" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="170" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M170 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M240 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="240" cy="204" r="33" fill="#b07050"/>
+<text x="240" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="240" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M240 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M100 250 H240" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M170 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="65.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="170" y="288.0" fill="#fff" class="t1">Blend of age 1</text>
+<text x="170" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M460 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="355.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="120.0" fill="#fff" class="t1">Whiskey age 2</text>
+<text x="460" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M460 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 160 H530" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="390" cy="204" r="33" fill="#b07050"/>
+<text x="390" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="390" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M390 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M460 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="460" cy="204" r="33" fill="#b07050"/>
+<text x="460" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="460" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M460 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M530 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="530" cy="204" r="33" fill="#b07050"/>
+<text x="530" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="530" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M530 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M390 250 H530" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M460 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="355.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="288.0" fill="#fff" class="t1">Blend of age 2</text>
+<text x="460" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M750 76 V98" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="645.0" y="100" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="750" y="120.0" fill="#fff" class="t1">Whiskey age 3</text>
+<text x="750" y="134.0" fill="#fff" class="t2">disgorge the barrels to a tank</text>
+<path d="M750 146 V160" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 160 H820" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="680" cy="204" r="33" fill="#b07050"/>
+<text x="680" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="680" y="214" fill="#fff" class="t2">style 1</text>
+<path d="M680 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M750 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="750" cy="204" r="33" fill="#b07050"/>
+<text x="750" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="750" y="214" fill="#fff" class="t2">style 2</text>
+<path d="M750 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M820 160 V169" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<circle cx="820" cy="204" r="33" fill="#b07050"/>
+<text x="820" y="201" fill="#fff" class="t2">Wine barrel</text>
+<text x="820" y="214" fill="#fff" class="t2">style 3</text>
+<path d="M820 237 V250" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M680 250 H820" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M750 250 V266" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="645.0" y="268" width="210" height="46" rx="3" fill="#4a3728"/>
+<text x="750" y="288.0" fill="#fff" class="t1">Blend of age 3</text>
+<text x="750" y="302.0" fill="#fff" class="t2">disgorge and blend the three styles</text>
+<path d="M170 314 V378 H336" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<path d="M750 314 V378 H584" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<path d="M460 314 V354" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="340.0" y="356" width="240" height="46" rx="3" fill="#4a3728"/>
+<text x="460" y="376.0" fill="#fff" class="t1">Final blend</text>
+<text x="460" y="390.0" fill="#fff" class="t2">all three ages in one tank</text>
+<rect x="114.4" y="336" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="170" y="349" class="lb">21% of the blend</text>
+<rect x="694.4" y="336" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="750" y="349" class="lb">41% of the blend</text>
+<rect x="404.4" y="324" width="111.2" height="18" rx="9" fill="#f5f2ed" stroke="#ddd5c8"/>
+<text x="460" y="337" class="lb">38% of the blend</text>
+<path d="M460 402 V420" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M250 420 H670" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M250 420 V444" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<path d="M670 420 V444" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="115.0" y="446" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="471.0" fill="#fff" class="t1">15% for the winery</text>
+<path d="M250 488 V502" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="115.0" y="504" width="270" height="42" rx="3" fill="#c9a96e" stroke="#4a3728" stroke-width="2"/>
+<text x="250" y="522.0" fill="#2b2018" class="t1">Final finishing barrels</text>
+<text x="250" y="536.0" fill="#2b2018" class="t2">added for the winery&#8217;s share only</text>
+<path d="M250 546 V560" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="115.0" y="562" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="587.0" fill="#fff" class="t1">Proof, chill and filter</text>
+<path d="M250 604 V618" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="115.0" y="620" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="645.0" fill="#fff" class="t1">Bottle with the winery&#8217;s labels</text>
+<path d="M250 662 V676" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="115.0" y="678" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="703.0" fill="#fff" class="t1">Winery&#8217;s finished inventory</text>
+<path d="M250 720 V734" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="115.0" y="736" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="761.0" fill="#fff" class="t1">State liquor board</text>
+<path d="M250 778 V792" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="115.0" y="794" width="270" height="42" rx="3" fill="#4f7f5c"/>
+<text x="250" y="819.0" fill="#fff" class="t1">Winery&#8217;s own locations</text>
+<rect x="535.0" y="446" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="471.0" fill="#fff" class="t1">85% for the distillery</text>
+<path d="M670 488 V560" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="535.0" y="562" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="587.0" fill="#fff" class="t1">Proof, chill and filter</text>
+<path d="M670 604 V618" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="535.0" y="620" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="645.0" fill="#fff" class="t1">Bottle with the distillery&#8217;s labels</text>
+<path d="M670 662 V676" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="535.0" y="678" width="270" height="42" rx="3" fill="#56678a"/>
+<text x="670" y="703.0" fill="#fff" class="t1">Distillery&#8217;s finished inventory</text>
+<path d="M670 720 V727" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M601 727 H739" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<path d="M601 727 V734" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="536.0" y="736" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="601" y="761.0" fill="#fff" class="t1">State liquor board</text>
+<path d="M739 727 V734" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="674.0" y="736" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="739" y="761.0" fill="#fff" class="t1">Distributors</text>
+<path d="M601 778 V792" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="536.0" y="794" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="601" y="819.0" fill="#fff" class="t1">In-state accounts</text>
+<path d="M739 778 V792" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<rect x="674.0" y="794" width="130" height="42" rx="3" fill="#56678a"/>
+<text x="739" y="819.0" fill="#fff" class="t1">Other accounts</text>
+<path d="M250 836 V874 H358" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<path d="M601 836 V874 H562" fill="none" stroke="#b5aa98" stroke-width="1.5" marker-end="url(#fc-least-arrow)"/>
+<path d="M739 836 V874 H601" fill="none" stroke="#b5aa98" stroke-width="1.5"/>
+<rect x="360.0" y="854" width="200" height="40" rx="20" fill="#8b6f4e"/>
+<text x="460" y="878.0" fill="#fff" class="t1">Customers</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div class="artifact-card-body">
+        <div class="artifact-label">Summer 2026 &middot; MLD 350</div>
+        <div class="artifact-title">The Second Winds band website</div>
+        <div class="artifact-skill"><span>Leadership skill</span><p><strong>Distinguish between technical and adaptive problems:</strong> a known fix versus people having to change how they think, decide, or work.</p></div>
+        <p>I play trumpet in the Second Winds Community Band, and the band&rsquo;s website kept going out of date. I don&rsquo;t know whose fault that was, because nobody is named as being in charge of it and we haven&rsquo;t set any standards for updating those pages. For my innovation plan I rebuilt the website so that a few simple inputs carry through the whole system. Once a concert has been entered and its set list is decided, that feeds the rehearsal calendar, the playlist on the site that members practice along with, and a long-term record, so that later we can look at things like how often we play a piece. All of that happens automatically, without relying on somebody to go in and update the pages after the date has passed. It is a real website that the band could use today.</p>
+        <p>Building the website was the technical problem, and I could solve that one myself. I designed the system to be both helpful and simple enough for a broad audience to use. Turning the website over to a volunteer group and training people to use it is the adaptive problem, because it depends on people changing what they do, and that is the step still ahead of me.</p>
+        <p class="card-takeaway">Getting people to change what they do, and keep doing it, is a completely different problem from building the technical tool.</p>
+      </div>
+      <div class="card-visual">
+        <div class="demo-bar">
+          <span class="demo-bar-label">Live demo</span>
+          <a class="artifact-link" href="https://secondwinds.cmkprojects.workers.dev/" target="_blank" rel="noopener">Open in a new tab
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <iframe src="https://secondwinds.cmkprojects.workers.dev/" title="Live demo of the Second Winds Community Band website" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div class="artifact-card-body">
+        <div class="artifact-label">Summer 2026 &middot; MLD 387</div>
+        <div class="artifact-title">LitterAlly</div>
+        <div class="artifact-skill"><span>Leadership skill</span><p><strong>Get used to uncertainty and conflict:</strong> deciding without all the information and working through disagreement.</p></div>
+        <p>LitterAlly is a litter reporting app my project management team designed to encourage people to clean up their neighborhoods by making it a social, gamified activity. I was the app developer, and I built the prototype as a real working website that could be launched today.</p>
+        <p>The uncertainty and conflict on this project came from me. I was ahead of schedule and I went overboard developing the app, well past what the project required. The project was about the project management side of developing something. My teammates contributed research and content that I built the app around, like the safety guide and the litter categories, but the development itself was mine. I had put a lot of effort into building what I thought was a fun, cool app, and I wanted more feedback from my peers on it than I was getting. I tried weekly video meetings with a live walkthrough, a walkthrough document and group messages, without ever being direct and saying, &ldquo;I know this isn&rsquo;t part of the actual project, but I would love it if you took a look and let me know what you think.&rdquo; I was hoping my classmates could make time in their busy schedules to give me meaningful feedback on something that wasn&rsquo;t necessary, and I shouldn&rsquo;t have expected that they would.</p>
+        <p class="card-takeaway">Being direct would have meant hearing that people didn&rsquo;t have the time, and I avoided that by asking around it. What I took from this is to say plainly what I am asking for and whether it is required, and to be fine with the answer.</p>
+      </div>
+      <div class="card-visual">
+        <div class="demo-bar">
+          <span class="demo-bar-label">Screenshots from the live demo</span>
+          <a class="artifact-link" href="https://litterally-demo.onrender.com/" target="_blank" rel="noopener">Open in a new tab
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="phone-shots">
+          <img src="images/litterally-map.png" alt="LitterAlly demo on a phone: a map of the Willamette Valley with litter reports and a group cleanup at a park, five people going">
+          <img src="images/litterally-safety-guide.png" alt="LitterAlly demo on a phone: the Safety Guide, with a golden rule and what to do for each category of litter">
+        </div>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div class="artifact-card-body">
+        <div class="artifact-label">Fall 2026 &middot; MLD 410</div>
+        <div class="artifact-title">The case studies website</div>
+        <div class="artifact-skill"><span>Leadership skill</span><p><strong>Shifting outward:</strong> moving from doing everything yourself to guiding others.</p></div>
+        <p>My senior-year group is collecting our program&rsquo;s leadership case studies for publication, and my role is liaison to the publisher. Building a website for our case studies wasn&rsquo;t part of my assigned job, but since I&rsquo;m the liaison for how the collection eventually gets distributed, I felt like it was partially my responsibility to help figure out what we do if the publisher isn&rsquo;t available. I built a prototype, figured out how it would work in the real world, and tested it. Then I wrote the documentation around it, so that everybody in the group could understand what I was proposing and the site would not depend on me to run it.</p>
+        <p>It is a real working demo running on anonymized case studies from earlier students, so that my instructor and groupmates could see what real hosted pages would look like and how the system would work. I also wrote the &ldquo;How this would work&rdquo; section, foreseeing that my group, my classmates, my instructor and future students would have a lot of questions. One of the real features of the site is that you can drop a file into the Google Drive folder and the site will pick it up and add it, as long as it follows the template we provide. I did my best to reduce the amount of tech knowledge or comfort that people would need to have, and to make it very clear how things work and why they work the way they do. In the future we would turn that section into an SOP for future students to follow if they wanted to make any changes.</p>
+        <p class="card-takeaway">We&rsquo;re building this to hand on to future students. To add a case, an editor moves a Google Doc into a folder, and the site does the rest.</p>
+      </div>
+      <div class="card-visual">
+        <div class="demo-bar">
+          <span class="demo-bar-label">Live demo</span>
+          <a class="artifact-link" href="https://script.google.com/macros/s/AKfycbz7fH8XXkkr4fZcVVl4dSGeztGpP6GkoAlsoD_pRuyirE4zESlVOlONzI4Tq_NrUljyng/exec" target="_blank" rel="noopener">Open in a new tab
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <iframe src="https://script.google.com/macros/s/AKfycbz7fH8XXkkr4fZcVVl4dSGeztGpP6GkoAlsoD_pRuyirE4zESlVOlONzI4Tq_NrUljyng/exec" title="Live demo of the case studies website" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div class="artifact-card-body">
+        <div class="artifact-label">2026 &middot; At work</div>
+        <div class="artifact-title">Bonded</div>
+        <div class="artifact-skill"><span>Leadership skill</span><p><strong>Shifting outward:</strong> moving from doing everything yourself to guiding others.</p></div>
+        <p>Bonded is a private website I built for the distillery where I work: one record of every barrel, tank and batch, and every tool that needs it. With it we know what we have, where it came from and how it tastes, and we can plan what to make, run the building and see the floor. In the past I would have built each of those as its own Excel file or document.</p>
+        <p>What makes it work is that every part reads the same record. A tasting attaches to the barrel or tank it came from. A trial blend draws from what is actually in the building, and approving one reserves those gallons and prints a pick list for the floor. The safety logs, the repeating duties and the procedures manual share one place, so a task opens its log form and saving the form finishes the task. Even the 3D model of the warehouse is drawn from the live inventory and the last physical count.</p>
+        <p class="card-takeaway">I built these tools because I am doing everything myself right now. When I hire people, I want to guide them using these tools, so that each job function has a system in place for the person who takes it on.</p>
+      </div>
+      <div class="card-visual">
+        <div class="chart-tabs" role="group" aria-label="Bonded screens">
+          <button type="button" class="chart-tab active" data-chart="bd-jobs" aria-pressed="true">Jobs</button>
+          <button type="button" class="chart-tab" data-chart="bd-inventory" aria-pressed="false">Inventory</button>
+          <button type="button" class="chart-tab" data-chart="bd-lineage" aria-pressed="false">Lineage</button>
+          <button type="button" class="chart-tab" data-chart="bd-sensory" aria-pressed="false">Sensory</button>
+          <button type="button" class="chart-tab" data-chart="bd-blending" aria-pressed="false">Blending</button>
+          <button type="button" class="chart-tab" data-chart="bd-tasks" aria-pressed="false">Tasks and logs</button>
+          <button type="button" class="chart-tab" data-chart="bd-warehouse" aria-pressed="false">Warehouse</button>
+          <button type="button" class="chart-tab" data-chart="bd-numbers" aria-pressed="false">The numbers</button>
+        </div>
+        <div class="wide-shot">
+          <img id="bd-jobs" src="images/bonded-jobs.png" alt="Eight kinds of record in Bonded, each connected by lines to the jobs that use it: warehouse, production, blending, quality lab, compliance, safety, maintenance, purchasing, sales, marketing, finance and leadership">
+          <img id="bd-inventory" src="images/bonded-2-inventory.jpg" alt="Brochure page: every barrel as one dot grouped by supplier lot, and tanks drawn to size with fill level" hidden>
+          <img id="bd-lineage" src="images/bonded-3-lineage.jpg" alt="Brochure page: one batch traced on a chart from supplier lot through bulk lots, vineyards and barrel makers to its current tank" hidden>
+          <img id="bd-sensory" src="images/bonded-4-sensory.jpg" alt="Brochure page: a flavor wheel for one tasting and a card for each tasted barrel" hidden>
+          <img id="bd-blending" src="images/bonded-5-blending.jpg" alt="Brochure page: the blend board and three trial blends side by side" hidden>
+          <img id="bd-tasks" src="images/bonded-6-tasks.jpg" alt="Brochure page: a calendar of duties coming due, a task with its log form, a cleaning form and a search of the procedures manual" hidden>
+          <img id="bd-warehouse" src="images/bonded-7-warehouse.jpg" alt="Brochure page: a 3D model of the warehouse, a count sheet in walking order and sample labels" hidden>
+          <img id="bd-numbers" src="images/bonded-8-numbers.jpg" alt="Brochure page: the counts behind Bonded and the systems and tools each part replaces" hidden>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing-note">
+      <h2>What ties these together</h2>
+      <p>Every one of these started as a tool I built to understand something better. What I&rsquo;ve learned is that a tool gets better once someone else is using it and telling me what&rsquo;s wrong with it, and that people take care of what they helped build.</p>
+      <p>Almost every leader we heard from in our seminars this term got where they are by bringing other people along with them, and that&rsquo;s what I want to work on. It&rsquo;s also the part of thinking like a leader that <a href="index.html">my plan for the next few years</a> depends on.</p>
     </div>
   </div>
 </div>
@@ -475,6 +1179,17 @@
 </footer>
 
 <script>
+document.querySelectorAll('.chart-tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    btn.parentElement.querySelectorAll('.chart-tab').forEach(function(b) {
+      var on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      document.getElementById(b.dataset.chart).toggleAttribute('hidden', !on);
+    });
+  });
+});
+
 function toggleMobileNav() {
   document.getElementById('mobile-nav').classList.toggle('open');
 }
